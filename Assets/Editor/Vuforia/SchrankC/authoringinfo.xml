@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<QCARInfo>
+    <TargetSet version="3.4">
+        <AreaTarget version="5.2" bbox="5.6526 -2.6026 -0.8723 17.4439 3.2897 15.9011" area="35" targetId="d390eb3f4f494b49ba534feae797475d" name="SchrankC" pathAuthoring="d390eb3f4f494b49ba534feae797475d_authoring.glb" pathOcclusion="d390eb3f4f494b49ba534feae797475d_occlusion.3dt" pathNavMesh="d390eb3f4f494b49ba534feae797475d_navmesh.glb" cloudTarget="false" />
+    </TargetSet>
+</QCARInfo>

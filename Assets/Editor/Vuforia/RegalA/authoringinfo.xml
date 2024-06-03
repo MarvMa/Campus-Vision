@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<QCARInfo>
+    <TargetSet version="3.4">
+        <AreaTarget version="5.2" bbox="6.1862 -5.3707 0.1129 14.1483 3.7181 10.7764" area="19" targetId="7ae25ced38e34c9fa3da3a76e70a576d" name="RegalA" pathAuthoring="7ae25ced38e34c9fa3da3a76e70a576d_authoring.glb" pathOcclusion="7ae25ced38e34c9fa3da3a76e70a576d_occlusion.3dt" pathNavMesh="7ae25ced38e34c9fa3da3a76e70a576d_navmesh.glb" cloudTarget="false" />
+    </TargetSet>
+</QCARInfo>
