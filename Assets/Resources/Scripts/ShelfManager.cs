@@ -9,8 +9,8 @@ namespace Resources.Scripts
         public int numberOfDuplicates = 5; // Anzahl der Duplikate
         public float offset = 0.05f; // Abstand zwischen den Duplikaten
 
-        private List<GameObject> duplicatedChildren = new List<GameObject>();
-        private float lastOffset; // speichert den letzten Offset-Wert
+        private readonly List<GameObject> _duplicatedChildren = new List<GameObject>();
+        private float _lastOffset; // speichert den letzten Offset-Wert
 
         void Start()
         {
@@ -18,10 +18,10 @@ namespace Resources.Scripts
             {
                 GameObject firstChild = Instantiate(childToDuplicate, transform);
                 firstChild.name = childToDuplicate.name + "_" + 1;
-                duplicatedChildren.Add(firstChild);
+                _duplicatedChildren.Add(firstChild);
 
                 // Initiale Duplikate erstellen
-                for (int i = 1; i <= numberOfDuplicates; i++)
+                for (var i = 1; i <= numberOfDuplicates; i++)
                 {
                     // Dupliziere das Child-GameObject
                     GameObject newChild = Instantiate(childToDuplicate, transform);
@@ -35,11 +35,11 @@ namespace Resources.Scripts
                     newChild.name = childToDuplicate.name + "_" + (i + 1);
 
                     // Füge das neue Child zur Liste hinzu
-                    duplicatedChildren.Add(newChild);
+                    _duplicatedChildren.Add(newChild);
                 }
 
                 // Speichere den initialen Offset-Wert
-                lastOffset = offset;
+                _lastOffset = offset;
             }
             else
             {
@@ -50,18 +50,18 @@ namespace Resources.Scripts
         void Update()
         {
             // Prüfen, ob der Offset-Wert geändert wurde
-            if (Mathf.Abs(lastOffset - offset) > Mathf.Epsilon)
+            if (Mathf.Abs(_lastOffset - offset) > Mathf.Epsilon)
             {
                 UpdateChildPositions();
-                lastOffset = offset;
+                _lastOffset = offset;
             }
         }
 
         void UpdateChildPositions()
         {
-            for (int i = 0; i < duplicatedChildren.Count; i++)
+            for (int i = 0; i < _duplicatedChildren.Count; i++)
             {
-                GameObject child = duplicatedChildren[i];
+                GameObject child = _duplicatedChildren[i];
                 Vector3 newPosition = childToDuplicate.transform.localPosition;
                 newPosition.z -= (i + 2) * gameObject.transform.localScale.z + offset; // Verschiebe entlang der Z-Achse
                 child.transform.localPosition = newPosition;
