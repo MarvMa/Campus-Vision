@@ -17,6 +17,9 @@ namespace Resources.Scripts
         void Start()
         {
             bookList = JsonReader.getListOfBooks(bookJsonFile);
+            gameObject.SetActive(false);
+            
+            ContentHolder.transform.GetChild(0).gameObject.SetActive(false);
         }
 
         // Update is called once per frame
@@ -79,7 +82,7 @@ namespace Resources.Scripts
                 rectTransform.sizeDelta = new Vector2(rectTransform.sizeDelta.x, textElement.preferredHeight + 5);
                 
                 // Set position
-                currentHeight -= 5f; // Add some padding
+                currentHeight -= 1f; // Add some padding
                 newElement.transform.localPosition = new Vector3(
                     newElement.transform.localPosition.x,
                     currentHeight, 
