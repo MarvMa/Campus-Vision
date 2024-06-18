@@ -15,3 +15,5 @@ V
 &Assets/Resources/Scripts/TestScript.cs,4\6\46d0fb5ea02ef464d9765ab2ea416f3884ca4b29
 Q
 !Assets/Resources/dataExample.json,7\3\73797596121d1ba2631d7749f294903fa49f09b7
+Y
+)Assets/Resources/Scripts/BookComponent.cs,c\c\cce028f761b56d70c76f0aee5b5ce8dbcf0abfd1

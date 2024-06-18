@@ -6,50 +6,99 @@ namespace Resources.Scripts
 {
     public class RegalHandler : MonoBehaviour
     {
-        public GameObject childToDuplicate; // Das Child-GameObject, das dupliziert werden soll
-        public int numberOfDuplicates = 5; // Anzahl der Duplikate
-        public float offset = 0.05f; // Abstand zwischen den Duplikaten
-
-        private readonly List<GameObject> _duplicatedChildren = new List<GameObject>();
-        private float _lastOffset; // speichert den letzten Offset-Wert
-
         // BookJSON
         public TextAsset bookJsonFile;
         JsonReader.BookList _bookList;
 
-
-        // constants
-        String SHELF_ROW_NAME = "ShelfRow";
-        String SHELF_NAME = "Shelf";
-        String LEVEL_NAME = "Level";
+        // Prefab for the book object
+        public GameObject bookPrefab;
 
         void Start()
         {
-            _bookList = JsonReader.getListOfBooks(bookJsonFile);
-            Debug.Log(_bookList);
-            if (childToDuplicate != null)
+            try
             {
-                GameObject firstChild = Instantiate(childToDuplicate, transform);
-                _duplicatedChildren.Add(firstChild);
-
-                for (var i = 1; i <= numberOfDuplicates; i++)
+                _bookList = JsonReader.GetListOfBooks(bookJsonFile);
+                if (_bookList == null)
                 {
-                    GameObject newChild = Instantiate(childToDuplicate, transform);
-
-                    Vector3 newPosition = childToDuplicate.transform.localPosition;
-                    newPosition.z += i * (childToDuplicate.transform.localScale.z + offset); // Verschiebe entlang der X-Achse
-                    newChild.transform.localPosition = newPosition;
-
-                    newChild.name = SHELF_NAME + "_" + (i + 1);
-
-                    _duplicatedChildren.Add(newChild);
+                    throw new MissingFieldException("The BookList is missing");
                 }
+                AttachBooksToShelves(_bookList);
+            }
+            catch (Exception e)
+            {
+                Debug.LogError(e.Message);
+            }
 
-                _lastOffset = offset;
+        }
+
+        void AttachBooksToShelves(JsonReader.BookList listOfBooks)
+        {
+            foreach (var book in listOfBooks.books)
+            {
+                try
+                {
+                    Transform level = FindLevelTransform(book.bookLocation);
+                    if (level != null)
+                    {
+                        CreateAndSetupBookInstance(book, level);
+                    }
+                }
+                catch (Exception e)
+                {
+                    Debug.LogError($"Error attaching book ID {book.bookId}: {e.Message}");
+                }
+            }
+        }
+
+        Transform FindLevelTransform(JsonReader.BookLocation bookLocation)
+        {
+            var shelfRowName = $"ShelfRow_{bookLocation.shelfRow}";
+            var shelfName = $"Shelf_{bookLocation.shelf}";
+            var levelName = $"Level_{bookLocation.level}";
+
+            GameObject shelfRow = GameObject.Find(shelfRowName);
+            if (shelfRow == null)
+            {
+                Debug.LogError($"Shelf row '{shelfRowName}' is not present in the scene.");
+                return null;
+            }
+
+            Transform shelf = shelfRow.transform.Find(shelfName);
+            if (shelf == null)
+            {
+                Debug.LogError($"Shelf '{shelfName}' is not present in '{shelfRowName}'.");
+                return null;
+            }
+
+            Transform level = shelf.transform.Find(levelName);
+            if (level == null)
+            {
+                Debug.LogError($"Level '{levelName}' is not present in '{shelfName}'.");
+                return null;
+            }
+
+            return level;
+        }
+
+        void CreateAndSetupBookInstance(JsonReader.Book book, Transform parent)
+        {
+            // Create the book instance
+            GameObject bookInstance = Instantiate(bookPrefab, parent, false);
+
+            // Set the book instance as a child of the corresponding level
+            bookInstance.transform.localPosition = Vector3.zero; // Reset position if necessary
+
+            // Set the name of the book instance for easier identification
+            bookInstance.name = $"Book_{book.bookId}";
+
+            // Optionally, set other properties of the bookInstance here
+            if (bookInstance.TryGetComponent(out BookComponent bookComponent))
+            {
+                bookComponent.Setup(book);
             }
             else
             {
-                Debug.LogError("Child GameObject is not assigned.");
+                Debug.LogError($"BookComponent missing on prefab for Book ID: {book.bookId}");
             }
         }
     }
