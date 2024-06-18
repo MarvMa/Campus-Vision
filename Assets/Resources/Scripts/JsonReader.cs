@@ -1,56 +1,88 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace Resources.Scripts
 {
     public class JsonReader : MonoBehaviour
     {
-        public TextAsset bookJsonFile;
-
-        void Start()
+        private static BookList _bookList;
+        
+        public static BookList getListOfBooks(TextAsset bookJsonFile)
         {
             if (bookJsonFile != null)
             {
-                // Ensure the JSON is formatted as an array for JsonUtility
-                string json = "{\"books\":" + bookJsonFile.text + "}";
-                BookList bookList = JsonUtility.FromJson<BookList>(json);
-
-                foreach (Book book in bookList.books)
+                try
                 {
-                    Debug.Log("Verfasser: " + book.verfasser);
-                    Debug.Log("Titel: " + book.titel);
-                    Debug.Log("Verlag: " + book.verlag);
-                    Debug.Log("Erschjahr: " + book.erschjahr);
-                    Debug.Log("ISBN: " + book.isbn);
-                    Debug.Log("ISSN: " + book.issn);
-                    Debug.Log("DupKateg 1: " + book.dupkateg_1);
-                    Debug.Log("DupKateg 3: " + book.dupkateg_3);
-                    Debug.Log("-----");
+                    _bookList = JsonUtility.FromJson<BookList>(bookJsonFile.text);
+
+                    // Filter all Books without Location
+                    _bookList.books = _bookList.books.Where(book => !(book.bookLocation.shelfRow == 0 && book.bookLocation.shelf == 0 && book.bookLocation.level == 0)).ToList();
+
+                    // Assign book IDs and print details
+                    for (var i = 0; i < _bookList.books.Count; i++)
+                    {
+                        _bookList.books[i].bookId = i + 1;
+                        Debug.Log(_bookList.books[i].ToString());
+                    }
+                }
+                catch (System.Exception e)
+                {
+                    Debug.LogError("Error parsing JSON: " + e.Message);
                 }
             }
             else
             {
                 Debug.LogError("Book JSON file not assigned.");
+                return null;
+            }
+            return _bookList;
+        }
+
+
+        [System.Serializable]
+        public class BookList
+        {
+            public List<Book> books;
+        }
+
+
+        [System.Serializable]
+        public class Book
+        {
+            public int bookId;
+            public string verfasser;
+            public string titel;
+            public string verlag;
+            public string erschjahr;
+            public string isbn;
+            public string issn;
+            public string dupkateg_1;
+            public string dupkateg_3;
+            public BookLocation bookLocation;
+
+            public override string ToString()
+            {
+                return $"Book ID: {bookId}\n" +
+                    $"Verfasser: {verfasser}\n" +
+                    $"Titel: {titel}\n" +
+                    $"Verlag: {verlag}\n" +
+                    $"Erschjahr: {erschjahr}\n" +
+                    $"ISBN: {isbn}\n" +
+                    $"ISSN: {issn}\n" +
+                    $"DupKateg 1: {dupkateg_1}\n" +
+                    $"DupKateg 3: {dupkateg_3}\n" +
+                    $"BookLocation: {(bookLocation != null ? $"ShelfRow: {bookLocation.shelfRow}, Shelf: {bookLocation.shelf}, Level: {bookLocation.level}" : "None")}\n" +
+                    "-----";
             }
         }
+
+        [System.Serializable]
+        public class BookLocation
+        {
+            public int shelfRow;
+            public int shelf;
+            public int level;
+        }
     }
-}
-
-[System.Serializable]
-public class BookList
-{
-    public List<Book> books;
-}
-
-[System.Serializable]
-public class Book
-{
-    public string verfasser;
-    public string titel;
-    public string verlag;
-    public string erschjahr;
-    public string isbn;
-    public string issn;
-    public string dupkateg_1;
-    public string dupkateg_3;
 }

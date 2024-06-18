@@ -13,3 +13,5 @@ V
 &Assets/Resources/Scripts/JsonReader.cs,4\d\4d4f8110f005d23d6d63df1e834e77bb40b215a5
 V
 &Assets/Resources/Scripts/TestScript.cs,4\6\46d0fb5ea02ef464d9765ab2ea416f3884ca4b29
+Q
+!Assets/Resources/dataExample.json,7\3\73797596121d1ba2631d7749f294903fa49f09b7
