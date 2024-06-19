@@ -10,13 +10,12 @@ namespace Resources.Scripts
         private JsonReader.BookList bookList;
 
         public GameObject ContentHolder;
-        public GameObject[] Elements;
         public GameObject SearchBar;
         private int totalElements = 5;
 
         void Start()
         {
-            bookList = JsonReader.getListOfBooks(bookJsonFile);
+            bookList = JsonReader.GetListOfBooks(bookJsonFile);
             gameObject.SetActive(false);
             
             ContentHolder.transform.GetChild(0).gameObject.SetActive(false);
@@ -68,26 +67,12 @@ namespace Resources.Scripts
             GameObject baseElement = ContentHolder.transform.GetChild(0).gameObject;
             baseElement.SetActive(false);
             
-            float currentHeight = baseElement.transform.localPosition.y;
-            
             foreach (var book in books)
             {
                 GameObject newElement = Instantiate(baseElement, ContentHolder.transform);
                 newElement.SetActive(true);
                 TextMeshProUGUI textElement = newElement.GetComponentInChildren<TextMeshProUGUI>();
                 textElement.text = book.titel + " - " + book.verfasser;
-                
-                // Set button height to fit text content
-                RectTransform rectTransform = newElement.GetComponent<RectTransform>();
-                rectTransform.sizeDelta = new Vector2(rectTransform.sizeDelta.x, textElement.preferredHeight + 5);
-                
-                // Set position
-                currentHeight -= 1f; // Add some padding
-                newElement.transform.localPosition = new Vector3(
-                    newElement.transform.localPosition.x,
-                    currentHeight, 
-                    newElement.transform.localPosition.z);
-                currentHeight -= rectTransform.sizeDelta.y;
             }
         }
     }
