@@ -8,7 +8,7 @@ namespace Resources.Scripts
     {
         private static BookList _bookList;
         
-        public static BookList getListOfBooks(TextAsset bookJsonFile)
+        public static BookList GetListOfBooks(TextAsset bookJsonFile)
         {
             if (bookJsonFile != null)
             {
