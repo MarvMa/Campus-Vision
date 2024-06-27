@@ -17,3 +17,13 @@ Q
 !Assets/Resources/dataExample.json,7\3\73797596121d1ba2631d7749f294903fa49f09b7
 Y
 )Assets/Resources/Scripts/BookComponent.cs,c\c\cce028f761b56d70c76f0aee5b5ce8dbcf0abfd1
+C
+Assets/MultiArea.cs,1\1\11a42b6bdf414311765569cd2836336866a37c8f
+X
+(Assets/Resources/Scripts/PlayerMarker.cs,5\a\5a11d4cc16ddb7bc7d2e6e700bbb32387aa75775
+]
+-Assets/Resources/Scripts/MinimapController.cs,d\3\d3a68ee2cc6dddb3e36c4fd8efbfb7bcd2e9d4ba
+S
+#Assets/Resources/Scripts/MiniMap.cs,3\3\33a63067597c1870a78073aa417badd086312354
+F
+Assets/UserPosition.cs,f\d\fde6ebfeb5e28f28da5f27bf9b8afe048a1177d3
