@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" ?>
-<QCARInfo>
-    <TargetSet version="3.4">
-        <AreaTarget version="5.2" bbox="-14.7013 -10.7854 -9.2364 0.7998 1.9094 7.4109" area="0" targetId="e2b7f4cef3fe4ce6832aa9a9c666a309" name="balkon" pathAuthoring="e2b7f4cef3fe4ce6832aa9a9c666a309_authoring.glb" pathOcclusion="e2b7f4cef3fe4ce6832aa9a9c666a309_occlusion.3dt" pathNavMesh="e2b7f4cef3fe4ce6832aa9a9c666a309_navmesh.glb" cloudTarget="false" />
-    </TargetSet>
-</QCARInfo>

@@ -31,3 +31,11 @@ Y
 )Assets/Resources/Scripts/SearchManager.cs,d\2\d24e1c733bd50cb8e39979c3d9a14004fc8f0c11
 ]
 -Assets/Resources/Scripts/BookSelectManager.cs,f\4\f4a97b4e4d6010a573d50bbc20477ae88a5dcfca
+@
+Assets/MoveTo.cs,b\d\bd810451d412d7169e757bd93ffe21b3b7784f03
+U
+%Assets/Resources/Scripts/MultiArea.cs,d\4\d4b017a46a0cc9aaced57153bcec050d11cd4837
+Z
+*Assets/Resources/Scripts/NavMeshAgentAR.cs,c\6\c6ac008832f8e18cd3c90db202c12584c2b5e9a9
+Z
+*Assets/Resources/Scripts/PathVisualizer.cs,a\b\abc895591e8d54b787f430dd037f949ed53499f7
