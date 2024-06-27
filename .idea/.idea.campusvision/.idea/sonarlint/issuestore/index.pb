@@ -27,3 +27,7 @@ S
 #Assets/Resources/Scripts/MiniMap.cs,3\3\33a63067597c1870a78073aa417badd086312354
 F
 Assets/UserPosition.cs,f\d\fde6ebfeb5e28f28da5f27bf9b8afe048a1177d3
+Y
+)Assets/Resources/Scripts/SearchManager.cs,d\2\d24e1c733bd50cb8e39979c3d9a14004fc8f0c11
+]
+-Assets/Resources/Scripts/BookSelectManager.cs,f\4\f4a97b4e4d6010a573d50bbc20477ae88a5dcfca
