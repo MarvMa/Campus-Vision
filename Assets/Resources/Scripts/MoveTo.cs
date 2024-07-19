@@ -1,12 +1,16 @@
 using UnityEngine;
 using UnityEngine.AI;
-    
-    public class MoveTo : MonoBehaviour {
-       
+
+namespace Resources.Scripts
+{
+    public class MoveTo : MonoBehaviour
+    {
         public Transform goal;
-       
-        void Start () {
+
+        void Start()
+        {
             NavMeshAgent agent = GetComponent<NavMeshAgent>();
-            agent.destination = goal.position; 
+            agent.destination = goal.position;
         }
     }
+}

@@ -1,97 +1,119 @@
 using System.Collections.Generic;
 using UnityEngine.AI;
+using UnityEngine.UIElements;
+
 namespace Resources.Scripts
 {
     using UnityEngine;
-    using TMPro;
 
     public class SearchManager : MonoBehaviour
     {
+        public UIDocument uiDocument;
         public TextAsset bookJsonFile;
-        private JsonReader.BookList bookList;
-        public GameObject ContentHolder;
-        public GameObject SearchBar;
-        public GameObject ShelfList;
-        private int totalElements = 5;
-        
+        public GameObject shelfList;
+        public NavMeshAgent agent;
+        public ManageChildVisibility manageChildrenVisibility;
+
+        JsonReader.BookList _bookList;
+        VisualElement _resultsContainer;
+        TextField _searchBar;
+        Transform _goal;
+        const int TotalElements = 5;
+
         void Start()
         {
-            bookList = JsonReader.GetListOfBooks(bookJsonFile);
-            gameObject.SetActive(false);
+            var root = uiDocument.rootVisualElement;
+            _searchBar = root.Q<TextField>("SearchBar");
+            _resultsContainer = root.Q<VisualElement>("ResultsContainer");
+            _bookList = JsonReader.GetListOfBooks(bookJsonFile);
 
-            ContentHolder.transform.GetChild(0).gameObject.SetActive(false);
+            if (manageChildrenVisibility == null)
+            {
+                Debug.LogError("ManageChildrenVisibility component is missing.");
+            }
+
+            _searchBar.RegisterValueChangedCallback(OnSearchChanged);
         }
 
-        // Update is called once per frame
-        void Update()
+        void OnSearchChanged(ChangeEvent<string> evt)
         {
-
-        }
-
-        public void Search()
-        {
-            string SearchText = SearchBar.GetComponent<TMP_InputField>().text;
-
+            Debug.Log("Verstahn ich, mir passe des grad ah");
+            string searchText = evt.newValue.ToLower();
             ClearResults();
-            if (SearchText.Length > 0)
+
+            if (searchText.Length <= 0)
+                return;
+            List<JsonReader.Book> books = _bookList.books.FindAll(book => book.titel.ToLower().Contains(searchText.ToLower()));
+            if (books.Count > TotalElements)
             {
-                List<JsonReader.Book> books =
-                    bookList.books.FindAll(book => book.titel.ToLower().Contains(SearchText.ToLower()));
-                if (books.Count > totalElements)
-                {
-                    books = books.GetRange(0, totalElements);
-                }
-
-                Debug.Log("Current Books:");
-                foreach (var book in books)
-                {
-                    Debug.Log(book.titel);
-                }
-
-                if (books.Count > 0)
-                {
-                    DisplayResults(books);
-                }
+                books = books.GetRange(0, TotalElements);
             }
-        }
 
-        private void ClearResults()
-        {
-            // Remove all but first element
-            for (int i = ContentHolder.transform.childCount - 1; i > 0; i--)
-            {
-                Destroy(ContentHolder.transform.GetChild(i).gameObject);
-            }
-        }
-
-        private void DisplayResults(List<JsonReader.Book> books)
-        {
-            GameObject baseElement = ContentHolder.transform.GetChild(0).gameObject;
-            baseElement.SetActive(false);
-
+            Debug.Log("Current Books:");
             foreach (var book in books)
             {
-                GameObject newElement = Instantiate(baseElement, ContentHolder.transform);
-                newElement.SetActive(true);
-                TextMeshProUGUI textElement = newElement.GetComponentInChildren<TextMeshProUGUI>();
-                textElement.text = book.titel + " - " + book.verfasser;
+                Debug.Log(book.titel);
+            }
 
-                BookSelectManager bookSelectManager = newElement.GetComponent<BookSelectManager>();
-                bookSelectManager.SetBook(book);
+            if (books.Count > 0)
+            {
+                DisplayResults(books);
             }
         }
 
-        public void SelectBook(JsonReader.Book book)
+        void ClearResults()
+        {
+            // Deactivate goal
+            if (_goal != null)
+            {
+                _goal.gameObject.SetActive(false);
+            }
+            // Deactivate shelfs
+            manageChildrenVisibility.HideAllChildren();
+            // Clear the results container
+            _resultsContainer.Clear();
+        }
+
+        void DisplayResults(List<JsonReader.Book> books)
+        {
+            foreach (var book in books)
+            {
+                var newElement = new Label
+                {
+                    text = book.titel + " - " + book.verfasser
+                };
+                newElement.AddToClassList("resultItem");
+                newElement.RegisterCallback<ClickEvent>(ev => OnBookSelected(book));
+                _resultsContainer.Add(newElement);
+            }
+        }
+
+        void OnBookSelected(JsonReader.Book book)
         {
             Debug.Log("Selected Book: " + book.titel);
 
             // In "ShelfList" there are objects "ShelfRow_1", etc. with children "Shelf_1", etc. and "Level_1", etc.
             // Find the correct shelf and level and highlight it by setting color to green
-            ShelfList.transform
+            _goal = shelfList.transform
                 .Find("ShelfRow_" + book.bookLocation.shelfRow)
                 .Find("Shelf_" + book.bookLocation.shelf)
-                .Find("Level_" + book.bookLocation.level)
-                .GetComponent<Renderer>().material.color = Color.green;
+                .Find("Level_" + book.bookLocation.level);
+
+            if (_goal != null)
+            {
+                _goal.GetComponent<Renderer>().material.color = Color.green;
+                manageChildrenVisibility.ShowChild(_goal);
+                VisualizeRoute(_goal);
+            }
+            else
+            {
+                Debug.LogWarning("Shelf not found for the selected book.");
+            }
+        }
+
+        void VisualizeRoute(Transform goal)
+        {
+            agent.destination = goal.position;
         }
     }
 }
