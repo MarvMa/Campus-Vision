@@ -7,7 +7,7 @@ namespace Resources.Scripts
     public class JsonReader : MonoBehaviour
     {
         private static BookList _bookList;
-        
+
         public static BookList GetListOfBooks(TextAsset bookJsonFile)
         {
             if (bookJsonFile != null)
@@ -39,6 +39,10 @@ namespace Resources.Scripts
             return _bookList;
         }
 
+        public static Book GetBookByISBN(string isbn)
+        {
+            return _bookList?.books.FirstOrDefault(book => book.isbn == isbn);
+        }
 
         [System.Serializable]
         public class BookList
