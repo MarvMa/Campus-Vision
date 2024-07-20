@@ -1,8 +1,13 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
     <Style src="project://database/Assets/Style/test.uss?fileID=7433441132597879392&amp;guid=aea820824d8885d4685001380c51b127&amp;type=3#test" />
-    <ui:TextField picking-mode="Ignore" value="Gebe einen Buchtitel ein..." name="SearchBar" style="background-image: none;" />
-    <ui:ScrollView name="ResultsContainer">
+    <ui:VisualElement name="SearchBarContainer" style="flex-grow: 0; height: auto;">
+        <ui:TextField picking-mode="Ignore" value="Gebe einen Buchtitel ein..." name="SearchBar" style="background-image: none;" />
+    </ui:VisualElement>
+    <ui:ScrollView name="ResultsContainer" style="align-items: flex-start;">
         <ui:VisualElement name="ResultsContainer" />
     </ui:ScrollView>
-    <ui:VisualElement name="MiniMap" style="flex-grow: 1; -unity-background-image-tint-color: rgb(238, 0, 0); background-image: none; flex-basis: auto; justify-content: flex-end;" />
+    <ui:VisualElement name="MiniMapContainer" style="flex-grow: 1; background-color: rgb(255, 255, 255);">
+        <ui:VisualElement name="MiniMap" style="flex-grow: 1; background-image: resource(&apos;MinimapRenderTexture&apos;); flex-basis: auto; justify-content: flex-end;" />
+        <ui:VisualElement name="CardContainer" style="position: absolute; bottom: 0; left: 0; right: 0; align-items: center;" />
+    </ui:VisualElement>
 </ui:UXML>

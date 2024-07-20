@@ -16,8 +16,10 @@ namespace Resources.Scripts
 
         JsonReader.BookList _bookList;
         VisualElement _resultsContainer;
+        VisualElement _cardContainer;
         TextField _searchBar;
         Transform _goal;
+
         const int TotalElements = 5;
 
         void Start()
@@ -25,6 +27,7 @@ namespace Resources.Scripts
             var root = uiDocument.rootVisualElement;
             _searchBar = root.Q<TextField>("SearchBar");
             _resultsContainer = root.Q<VisualElement>("ResultsContainer");
+            _cardContainer = root.Q<VisualElement>("CardContainer");
             _bookList = JsonReader.GetListOfBooks(bookJsonFile);
 
             if (manageChildrenVisibility == null)
@@ -37,7 +40,6 @@ namespace Resources.Scripts
 
         void OnSearchChanged(ChangeEvent<string> evt)
         {
-            Debug.Log("Verstahn ich, mir passe des grad ah");
             string searchText = evt.newValue.ToLower();
             ClearResults();
 
@@ -66,10 +68,10 @@ namespace Resources.Scripts
             // Deactivate goal
             if (_goal != null)
             {
-                _goal.gameObject.SetActive(false);
+               // _goal.gameObject.SetActive(false);
             }
             // Deactivate shelfs
-            manageChildrenVisibility.HideAllChildren();
+            //manageChildrenVisibility.HideAllChildren();
             // Clear the results container
             _resultsContainer.Clear();
         }
@@ -78,13 +80,29 @@ namespace Resources.Scripts
         {
             foreach (var book in books)
             {
-                var newElement = new Label
+                var card = new VisualElement();
+                var cardContent = new VisualElement();
+                var title = new Label
                 {
-                    text = book.titel + " - " + book.verfasser
+                    text = book.titel
                 };
-                newElement.AddToClassList("resultItem");
-                newElement.RegisterCallback<ClickEvent>(ev => OnBookSelected(book));
-                _resultsContainer.Add(newElement);
+                title.AddToClassList("card-title");
+                cardContent.Add(title);
+
+                var author = new Label
+                {
+                    text = book.verfasser
+                };
+                author.AddToClassList("card-author");
+                cardContent.Add(author);
+
+                card.Add(cardContent);
+
+                card.AddToClassList("card");
+
+                card.AddToClassList("resultItem");
+                card.RegisterCallback<ClickEvent>(ev => OnBookSelected(book));
+                _resultsContainer.Add(card);
             }
         }
 
@@ -104,6 +122,39 @@ namespace Resources.Scripts
                 _goal.GetComponent<Renderer>().material.color = Color.green;
                 manageChildrenVisibility.ShowChild(_goal);
                 VisualizeRoute(_goal);
+                ClearResults();
+
+                // Remove previous card
+                _cardContainer.Clear();
+
+                // Show card
+                var card = new VisualElement();
+
+                // Image on the left
+                var image = new Image();
+                image.AddToClassList("card-image");
+                card.Add(image);
+
+                var cardContent = new VisualElement();
+
+                var title = new Label
+                {
+                    text = book.titel
+                };
+                title.AddToClassList("card-title");
+                cardContent.Add(title);
+
+                var author = new Label
+                {
+                    text = book.verfasser
+                };
+                author.AddToClassList("card-author");
+                cardContent.Add(author);
+
+                card.Add(cardContent);
+
+                card.AddToClassList("card");
+                _cardContainer.Add(card);
             }
             else
             {
