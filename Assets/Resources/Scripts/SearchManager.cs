@@ -36,6 +36,16 @@ namespace Resources.Scripts
             }
 
             _searchBar.RegisterValueChangedCallback(OnSearchChanged);
+            _searchBar.RegisterCallback<ClickEvent>(ev => {
+                Debug.Log("SearchBar Clicked");
+
+                _searchBar.Q("unity-text-input").Focus();
+
+                if (_searchBar.value == "Gebe einen Buchtitel ein...")
+                {
+                    _searchBar.value = "";
+                }
+            });
         }
 
         void OnSearchChanged(ChangeEvent<string> evt)
