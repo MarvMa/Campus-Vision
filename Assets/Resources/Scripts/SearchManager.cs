@@ -22,22 +22,32 @@ namespace Resources.Scripts
 
         void Start()
         {
-            var root = uiDocument.rootVisualElement;
-            _searchBar = root.Q<TextField>("SearchBar");
-            _resultsContainer = root.Q<VisualElement>("ResultsContainer");
-            _bookList = JsonReader.GetListOfBooks(bookJsonFile);
+        var root = uiDocument.rootVisualElement;
+        _searchBar = root.Q<TextField>("SearchBar");
+        _resultsContainer = root.Q<VisualElement>("ResultsContainer");
+        _cardContainer = root.Q<VisualElement>("CardContainer");
+        _bookList = JsonReader.GetListOfBooks(bookJsonFile);
 
-            if (manageChildrenVisibility == null)
-            {
-                Debug.LogError("ManageChildrenVisibility component is missing.");
-            }
-
-            _searchBar.RegisterValueChangedCallback(OnSearchChanged);
+        if (manageChildrenVisibility == null)
+        {
+            Debug.LogError("ManageChildrenVisibility component is missing.");
         }
+
+        _searchBar.RegisterValueChangedCallback(OnSearchChanged);
+        _searchBar.RegisterCallback<ClickEvent>(ev => {
+            Debug.Log("SearchBar Clicked");
+
+            _searchBar.Q("unity-text-input").Focus();
+
+            if (_searchBar.value == "Gebe einen Buchtitel ein...")
+            {
+                _searchBar.value = "";
+            }
+        });
+      }
 
         void OnSearchChanged(ChangeEvent<string> evt)
         {
-            Debug.Log("Verstahn ich, mir passe des grad ah");
             string searchText = evt.newValue.ToLower();
             ClearResults();
 
