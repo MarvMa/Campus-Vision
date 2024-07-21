@@ -1,7 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
     <Style src="project://database/Assets/Style/test.uss?fileID=7433441132597879392&amp;guid=aea820824d8885d4685001380c51b127&amp;type=3#test" />
-    <ui:VisualElement name="SearchBarContainer" style="flex-grow: 0; height: auto;">
-        <ui:TextField picking-mode="Ignore" value="Gebe einen Buchtitel ein..." name="SearchBar" style="background-image: none;" />
+    <ui:VisualElement name="SearchBarContainer" style="flex-grow: 0; height: auto; padding-top: 3%; padding-right: 3%; padding-bottom: 3%; padding-left: 3%;">
+        <ui:TextField picking-mode="Ignore" value="Gebe einen Buchtitel ein..." name="SearchBar" style="background-image: none; font-size: 12px; padding-top: 4%; padding-right: 4%; padding-bottom: 4%; padding-left: 4%;" />
     </ui:VisualElement>
     <ui:ScrollView name="ResultsContainer" style="align-items: flex-start;">
         <ui:VisualElement name="ResultsContainer" />
