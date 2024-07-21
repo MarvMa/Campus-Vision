@@ -3,7 +3,7 @@
     <ui:VisualElement name="SearchBarContainer" style="flex-grow: 0; height: auto; padding-top: 3%; padding-right: 3%; padding-bottom: 3%; padding-left: 3%;">
         <ui:TextField picking-mode="Ignore" value="Gebe einen Buchtitel ein..." name="SearchBar" style="background-image: none; font-size: 12px; padding-top: 4%; padding-right: 4%; padding-bottom: 4%; padding-left: 4%;" />
     </ui:VisualElement>
-    <ui:ScrollView name="ResultsContainer" style="align-items: flex-start;">
+    <ui:ScrollView name="ResultsContainer" style="align-items: flex-start; height: 40%;">
         <ui:VisualElement name="ResultsContainer" />
     </ui:ScrollView>
     <ui:VisualElement name="MiniMapContainer" style="flex-grow: 1; background-color: rgb(255, 255, 255);">
