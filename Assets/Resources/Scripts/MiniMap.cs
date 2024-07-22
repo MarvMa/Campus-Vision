@@ -4,16 +4,15 @@ namespace Resources.Scripts
 {
     public class MiniMap : MonoBehaviour
     {
-        private Transform _playerTransform;
-        public float rotationeeeeeeeee;
+        public Transform _playerTransform;
         readonly float _playerIconOffset = 1.5f;
 
         void Start()
         {
-            GameObject player = GameObject.Find("ARCameraInstance");
+        //     GameObject player = GameObject.Find("ARCameraInstance");
 
-            if (player != null)
-                _playerTransform = player.GetComponent<Transform>();
+        //     if (player != null)
+        //         _playerTransform = player.GetComponent<Transform>();
 
         }
 

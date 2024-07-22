@@ -4676,7 +4676,7 @@ Camera:
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 1073741888
+    m_Bits: 1073741889
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 8400000, guid: 65602c6794f7c2140a93c61e16f508b0, type: 2}
   m_TargetDisplay: 0
@@ -4696,12 +4696,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1529269357}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.6905947, y: -0.15191795, z: 0.15191795, w: 0.6905947}
-  m_LocalPosition: {x: 10.23, y: 42.799988, z: -20.47}
+  m_LocalRotation: {x: 0.7071068, y: 0.000000029802322, z: -0.000000029802322, w: 0.7071068}
+  m_LocalPosition: {x: -0.30473137, y: 41.799988, z: -22.873356}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2040091334}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!114 &1529269362
 MonoBehaviour:
@@ -4715,7 +4715,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a285240375e84d80a66a13deb4246202, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  target: {fileID: 2060024926}
+  target: {fileID: 1703849124}
 --- !u!1001 &1579902805
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5186,7 +5186,7 @@ Camera:
   m_Depth: 1
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 1073742007
+    m_Bits: 4294967295
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -5225,7 +5225,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: edb47e762e9a1144fbb06bb10b84e617, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rotationeeeeeeeee: 0
+  _playerTransform: {fileID: 1703849124}
 --- !u!195 &1703849126
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -6296,7 +6296,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1529269361}
   - {fileID: 2060024926}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -6326,7 +6325,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: edb47e762e9a1144fbb06bb10b84e617, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rotationeeeeeeeee: 0
+  _playerTransform: {fileID: 0}
 --- !u!1001 &2054869233
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6814,3 +6813,4 @@ SceneRoots:
   - {fileID: 2124338365}
   - {fileID: 1725866483}
   - {fileID: 105090980}
+  - {fileID: 1529269361}

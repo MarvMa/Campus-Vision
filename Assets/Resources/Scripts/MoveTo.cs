@@ -14,3 +14,4 @@ namespace Resources.Scripts
         }
     }
 }
+// ist jetzt in SearchManager drin 

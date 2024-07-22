@@ -13989,9 +13989,9 @@
       "dupkateg_1": "",
       "dupkateg_3": "ZO 4200 B126",
       "bookLocation": {
-        "shelfRow": 1,
+        "shelfRow": 3,
         "shelf": 1,
-        "level": 1
+        "level": 3
       }
     },
     {
@@ -14004,9 +14004,9 @@
       "dupkateg_1": "96/5440",
       "dupkateg_3": "ZO 4200 B126(2)",
       "bookLocation": {
-        "shelfRow": 1,
+        "shelfRow": 3,
         "shelf": 1,
-        "level": 1
+        "level": 3
       }
     },
     {
@@ -20791,9 +20791,9 @@
       "dupkateg_1": "08/2618",
       "dupkateg_3": "ZO 4250 Z76(3)",
       "bookLocation": {
-        "shelfRow": 1,
-        "shelf": 1,
-        "level": 1
+        "shelfRow": 2,
+        "shelf": 9,
+        "level": 5
       }
     },
     {
@@ -20806,9 +20806,9 @@
       "dupkateg_1": "10/3205",
       "dupkateg_3": "ZO 4250 Z76(4)",
       "bookLocation": {
-        "shelfRow": 1,
-        "shelf": 1,
-        "level": 1
+        "shelfRow": 2,
+        "shelf": 9,
+        "level": 5
       }
     },
     {
@@ -20821,9 +20821,9 @@
       "dupkateg_1": "14/1581",
       "dupkateg_3": "ZO 4250 Z76(5)",
       "bookLocation": {
-        "shelfRow": 1,
-        "shelf": 1,
-        "level": 1
+        "shelfRow": 2,
+        "shelf": 9,
+        "level": 5
       }
     },
     {
@@ -24991,9 +24991,9 @@
       "dupkateg_1": "00/2637",
       "dupkateg_3": "ZO 4800 G836(2)",
       "bookLocation": {
-        "shelfRow": 1,
-        "shelf": 1,
-        "level": 1
+        "shelfRow": 2,
+        "shelf": 7,
+        "level": 5
       }
     },
     {
@@ -25006,9 +25006,9 @@
       "dupkateg_1": "11/2516",
       "dupkateg_3": "ZO 4800 G836(4)",
       "bookLocation": {
-        "shelfRow": 1,
-        "shelf": 1,
-        "level": 1
+        "shelfRow": 2,
+        "shelf": 7,
+        "level": 5
       }
     },
     {
@@ -25411,9 +25411,9 @@
       "dupkateg_1": "23/564",
       "dupkateg_3": "ZO 4800 W668",
       "bookLocation": {
-        "shelfRow": 1,
-        "shelf": 1,
-        "level": 1
+        "shelfRow": 2,
+        "shelf": 7,
+        "level": 5
       }
     },
     {
