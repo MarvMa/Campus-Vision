@@ -802,8 +802,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   uiDocument: {fileID: 105090979}
   bookJsonFile: {fileID: 4900000, guid: 6e5eb563d78d94c4982466939cdac87b, type: 3}
-  shelfList: {fileID: 363989780}
-  agent: {fileID: 2060024931}
+  shelfList: {fileID: 1688150994}
+  agent: {fileID: 1703849126}
   manageChildrenVisibility: {fileID: 1688150998}
 --- !u!1001 &139653151
 PrefabInstance:
@@ -5061,6 +5061,7 @@ GameObject:
   - component: {fileID: 1703849120}
   - component: {fileID: 1703849119}
   - component: {fileID: 1703849125}
+  - component: {fileID: 1703849126}
   m_Layer: 0
   m_Name: ARCamera
   m_TagString: MainCamera
@@ -5219,12 +5220,34 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1703849118}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: edb47e762e9a1144fbb06bb10b84e617, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   rotationeeeeeeeee: 0
+--- !u!195 &1703849126
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1703849118}
+  m_Enabled: 1
+  m_AgentTypeID: 0
+  m_Radius: 0.5
+  m_Speed: 0
+  m_Acceleration: 8
+  avoidancePriority: 50
+  m_AngularSpeed: 120
+  m_StoppingDistance: 0
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 1
+  m_AutoRepath: 1
+  m_Height: 2
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4
 --- !u!1001 &1714372300
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6259,7 +6282,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2040091334
 Transform:
   m_ObjectHideFlags: 0
@@ -6289,6 +6312,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11b2b249e237fcb4fb83fe9738fd1692, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  referenceObject: {fileID: 1703849124}
+  yPosition: 0
 --- !u!114 &2040091336
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6603,7 +6628,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2060024926
 Transform:
   m_ObjectHideFlags: 0
@@ -6754,7 +6779,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f84e26d2a01966428fdd3c6ff913f38, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  agent: {fileID: 2060024931}
+  agent: {fileID: 1703849126}
   arrowPrefab: {fileID: 424589506776046682, guid: 0b5faf3f6f78c1c488785ae340c57d46,
     type: 3}
   arrowSpacing: 0.5
