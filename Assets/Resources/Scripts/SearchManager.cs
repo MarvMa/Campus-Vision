@@ -129,6 +129,7 @@ namespace Resources.Scripts
 
             if (_goal != null)
             {
+                _goal.gameObject.layer = LayerMask.NameToLayer("Default");
                 _goal.GetComponent<Renderer>().material.color = Color.green;
                 manageChildrenVisibility.ShowChild(_goal);
                 VisualizeRoute(_goal);

@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.18028334, g: 0.22571337, b: 0.3069219, a: 1}
+  m_IndirectSpecularColor: {r: 0.18028378, g: 0.22571412, b: 0.30692285, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -1547,16 +1547,16 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 289247634}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.5892675, y: 0.26122504, z: 2.975}
-  m_LocalScale: {x: 1, y: 1, z: 0.8998608}
+  m_LocalRotation: {x: -0, y: -0.35836798, z: -0, w: 0.93358046}
+  m_LocalPosition: {x: -12.73505, y: 0.26122504, z: 9.242802}
+  m_LocalScale: {x: 1, y: 1, z: 0.89986074}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1186883912}
   - {fileID: 1126870969}
   - {fileID: 194749283}
   - {fileID: 1760562419}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 363989781}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &289247637
 MonoBehaviour:
@@ -1710,7 +1710,8 @@ Transform:
   m_LocalPosition: {x: 11.925442, y: 0, z: -5.9685183}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 289247636}
   m_Father: {fileID: 1688150995}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &363989783
@@ -5039,7 +5040,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1688150994}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4723603828f5de349886e1a70cacfcba, type: 3}
   m_Name: 
@@ -5215,7 +5216,7 @@ Camera:
   m_Depth: 1
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 1073742007
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -6692,7 +6693,6 @@ SceneRoots:
   - {fileID: 1065710738}
   - {fileID: 1703849124}
   - {fileID: 1688150995}
-  - {fileID: 289247636}
   - {fileID: 2040091334}
   - {fileID: 479458830}
   - {fileID: 2124338365}
