@@ -7,7 +7,7 @@
         <ui:VisualElement name="ResultsContainer" />
     </ui:ScrollView>
     <ui:VisualElement name="MiniMapContainer" style="flex-grow: 1; background-color: rgb(255, 255, 255);">
-        <ui:VisualElement name="MiniMap" style="flex-grow: 1; background-image: resource(&apos;MinimapRenderTexture&apos;); flex-basis: auto; justify-content: flex-end;" />
+        <ui:VisualElement name="MiniMap" style="flex-grow: 1; background-image: resource(&apos;MinimapRenderTexture&apos;); flex-basis: auto; justify-content: flex-end; -unity-background-scale-mode: stretch-to-fill;" />
         <ui:VisualElement name="CardContainer" style="position: absolute; bottom: 0; left: 0; right: 0; align-items: center;" />
     </ui:VisualElement>
 </ui:UXML>
