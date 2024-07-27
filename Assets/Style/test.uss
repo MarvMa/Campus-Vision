@@ -95,3 +95,14 @@
   text-overflow: ellipsis;
   overflow: hidden;
 }
+
+#ScanButton {
+  padding: 10px 30px;
+  
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+  border-bottom-right-radius: 15px;
+  border-bottom-left-radius: 15px;
+
+  background-color: white;
+}

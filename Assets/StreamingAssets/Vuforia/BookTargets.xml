@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QCARConfig>
+  <Tracking>
+    <ImageTarget name="Motorschaeden" size="0.200000 0.266667" />
+    <ImageTarget name="Bussystem" size="0.200000 0.266667" />
+    <ImageTarget name="Reifenbuch" size="0.200000 0.266667" />
+  </Tracking>
+</QCARConfig>

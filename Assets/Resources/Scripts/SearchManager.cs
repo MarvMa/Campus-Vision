@@ -13,11 +13,11 @@ namespace Resources.Scripts
         public GameObject shelfList;
         public NavMeshAgent agent;
         public ManageChildVisibility manageChildrenVisibility;
-
         JsonReader.BookList _bookList;
         VisualElement _resultsContainer;
         VisualElement _cardContainer;
         TextField _searchBar;
+        Button ScanButton;
         Transform _goal;
 
         const int TotalElements = 5;
@@ -28,6 +28,7 @@ namespace Resources.Scripts
             _searchBar = root.Q<TextField>("SearchBar");
             _resultsContainer = root.Q<VisualElement>("ResultsContainer");
             _cardContainer = root.Q<VisualElement>("CardContainer");
+            ScanButton = root.Q<Button>("ScanButton");
             _bookList = JsonReader.GetListOfBooks(bookJsonFile);
 
             if (manageChildrenVisibility == null)
@@ -36,7 +37,8 @@ namespace Resources.Scripts
             }
 
             _searchBar.RegisterValueChangedCallback(OnSearchChanged);
-            _searchBar.RegisterCallback<ClickEvent>(ev => {
+            _searchBar.RegisterCallback<ClickEvent>(ev =>
+            {
                 Debug.Log("SearchBar Clicked");
 
                 _searchBar.Q("unity-text-input").Focus();
@@ -46,7 +48,17 @@ namespace Resources.Scripts
                     _searchBar.value = "";
                 }
             });
+
+            ScanButton = root.Q<Button>("ScanButton"); // Button initialisieren
+            ScanButton.RegisterCallback<ClickEvent>(ev =>
+            {
+                Debug.Log("ScanButton Clicked");
+                SwitchToImageTargetScanning();
+            });
         }
+
+
+
 
         void OnSearchChanged(ChangeEvent<string> evt)
         {
@@ -78,7 +90,7 @@ namespace Resources.Scripts
             // Deactivate goal
             if (_goal != null)
             {
-               // _goal.gameObject.SetActive(false);
+                // _goal.gameObject.SetActive(false);
             }
             // Deactivate shelfs
             //manageChildrenVisibility.HideAllChildren();
@@ -115,6 +127,22 @@ namespace Resources.Scripts
                 _resultsContainer.Add(card);
             }
         }
+        // Detail-Button deactivates/ activates MultiArea to enable/disable ImageTargets 
+        void SwitchToImageTargetScanning()
+        {
+            GameObject multiArea = GameObject.Find("MultiArea");
+            
+            if (multiArea.activeSelf)
+            {
+                multiArea.SetActive(false);
+            }
+            else
+            {
+                multiArea.SetActive(true);
+            }
+        }
+
+        
 
         void OnBookSelected(JsonReader.Book book)
         {
@@ -130,7 +158,7 @@ namespace Resources.Scripts
             if (_goal != null)
             {
                 _goal.gameObject.layer = LayerMask.NameToLayer("Default");
-                _goal.GetComponent<Renderer>().material.color = Color.green;
+                _goal.GetComponent<Renderer>().material.color = new Color(0, 1, 0, 0.5f);
                 manageChildrenVisibility.ShowChild(_goal);
                 VisualizeRoute(_goal);
                 ClearResults();
@@ -172,6 +200,7 @@ namespace Resources.Scripts
                 Debug.LogWarning("Shelf not found for the selected book.");
             }
         }
+
 
         void VisualizeRoute(Transform goal)
         {
